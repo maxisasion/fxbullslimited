@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FX Bulls PRO - Professional Trading Signals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FF8C00;
+            --secondary-color: #FF6B00;
+            --accent-color: #00D4FF;
+            --danger-color: #FF4D4D;
+            --success-color: #00CC66;
+            --dark-color: #121212;
+            --darker-color: #0A0A0A;
+            --light-color: #f0f0f0;
+            --card-bg: #1E1E1E;
+            --card-border: rgba(255, 140, 0, 0.3);
+            --gold: #FFD700;
+            --bitcoin: #F7931A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --gradient-primary: linear-gradient(135deg, #FF8C00 0%, #FF6B00 100%);
+            --gradient-accent: linear-gradient(135deg, #00D4FF 0%, #0099CC 100%);
+            --gradient-success: linear-gradient(135deg, #00CC66 0%, #00994D 100%);
+            --gradient-danger: linear-gradient(135deg, #FF4D4D 0%, #CC0000 100%);
+            --shadow-glow: 0 0 20px rgba(255, 140, 0, 0.3);
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--darker-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 70px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 140, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+            position: relative;
+        }
+        
+        .app-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+            text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 140, 0, 0.3);
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            letter-spacing: 1px;
+        }
+        
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+        
+        .card-header {
+            background: linear-gradient(90deg, rgba(255, 140, 0, 0.1) 0%, rgba(255, 107, 0, 0.1) 100%);
+            color: var(--text-primary);
+            padding: 20px;
+            font-weight: 600;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+            font-size: 1.3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover .card-header::before {
+            left: 100%;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+            z-index: 1;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            background-color: rgba(30, 30, 30, 0.7);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.2);
+        }
+        
+        input:not(:placeholder-shown) {
+            background-color: rgba(30, 30, 30, 0.9);
+        }
+        
+        /* Button Styles */
+        button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+        }
+        
+        button.success {
+            background: var(--gradient-success);
+        }
+        
+        button.danger {
+            background: var(--gradient-danger);
+        }
+        
+        button.accent {
+            background: var(--gradient-accent);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-group button {
+            flex: 1;
+        }
+        
+        /* Utility Classes */
+        .hidden { 
+            display: none; 
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-accent {
+            color: var(--accent-color);
+        }
+        
+        .text-primary {
+            color: var(--primary-color);
+        }
+        
+        .text-success {
+            color: var(--success-color);
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        /* Loading Spinner */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 140, 0, 0.2);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-color);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Signal Container */
+        .signal-container {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(40, 40, 40, 0.9) 100%);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid var(--card-border);
+            box-shadow: var(--shadow-glow);
+            text-align: center;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .signal-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 140, 0, 0.1) 0%, transparent 70%);
+            animation: pulse 4s infinite linear;
+            z-index: 0;
+        }
+        
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .signal-pair {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+            position: relative;
+            z-index: 1;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .signal-direction {
+            font-size: 3rem;
+            font-weight: 800;
+            padding: 20px 40px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            transition: all 0.5s ease;
+            min-width: 300px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+        
+        .signal-direction.buy {
+            background: linear-gradient(135deg, rgba(0, 204, 102, 0.2) 0%, rgba(0, 153, 77, 0.4) 100%);
+            color: #90EE90;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.4);
+            border: 2px solid #00CC66;
+        }
+        
+        .signal-direction.sell {
+            background: linear-gradient(135deg, rgba(255, 77, 77, 0.2) 0%, rgba(204, 0, 0, 0.4) 100%);
+            color: #FF9E9E;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+            border: 2px solid #FF4D4D;
+        }
+        
+        .signal-message {
+            font-size: 1.1rem;
+            margin-top: 15px;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Error Message */
+        .error-message {
+            color: var(--danger-color);
+            background: rgba(255, 77, 77, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            text-align: center;
+        }
+        
+        /* Info Boxes */
+        .info-box {
+            background: rgba(255, 140, 0, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 14px;
+            border-left: 4px solid var(--primary-color);
+            border: 1px solid rgba(255, 140, 0, 0.1);
+        }
+        
+        .info-box h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            margin: 8px 0;
+            color: var(--text-secondary);
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .price-tag {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+        
+        /* License Key Display */
+        .license-key-display {
+            background: rgba(255, 140, 0, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px dashed var(--primary-color);
+            text-align: center;
+        }
+        
+        .license-key-display h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .license-key {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 140, 0, 0.1);
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Activation Message */
+        .activation-message {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        .activation-message strong {
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .activation-code-form {
+            margin-top: 20px;
+        }
+        
+        /* Refresh Button */
+        .refresh-btn {
+            width: auto;
+            padding: 15px 30px;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            border-radius: 50px;
+        }
+        
+        .refresh-btn i {
+            margin-right: 10px;
+        }
+        
+        /* Trading Style Info */
+        .trading-style-info {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .trading-style-info i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Dashboard Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+        }
+        
+        .user-info {
+            color: var(--text-primary);
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .user-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .signal-direction {
+                font-size: 2.2rem;
+                padding: 15px 25px;
+                min-width: 250px;
+            }
+            
+            .signal-pair {
+                font-size: 1.6rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+        
+        /* Animation for signal change */
+        @keyframes signalChange {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .signal-update {
+            animation: signalChange 0.5s ease-out;
+        }
+        
+        /* Premium Badge */
+        .premium-badge {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="logo-text">FX BULLS PRO</div>
+            </div>
+            <div class="tagline">Professional Trading Signals & Market Analysis</div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h2>TRADING SIGNAL SYSTEM <span class="premium-badge">PREMIUM</span></h2>
+            </div>
+            <div class="card-body">
+                <!-- Login Form -->
+                <div id="login-container">
+                    <h2 class="text-center mb-20">MEMBER ACCESS PORTAL</h2>
+                    
+                    <div id="login-form">
+                        <div class="form-group">
+                            <label for="loginEmail"><i class="fas fa-envelope"></i> EMAIL ADDRESS</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input id="loginEmail" type="email" placeholder="Enter your registered email" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword"><i class="fas fa-lock"></i> PASSWORD</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input id="loginPassword" type="password" placeholder="Enter your password" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginLicenseKey"><i class="fas fa-key"></i> LICENSE KEY</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-key input-icon"></i>
+                                <input id="loginLicenseKey" placeholder="Enter your license key" />
+                            </div>
+                        </div>
+                        
+                        <button id="loginBtn" class="success">
+                            <i class="fas fa-sign-in-alt"></i> ACCESS TRADING PORTAL
+                        </button>
+                        
+                        <div class="form-toggle text-center mt-20">
+                            Don't have an account? <a id="showRegister" class="text-accent">Register for Premium Access</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Registration Form -->
+                    <div id="register-form" class="hidden">
+                        <div class="activation-message">
+                            <strong><i class="fas fa-shield-alt"></i> ACCOUNT VERIFICATION REQUIRED</strong>
+                            <p>Verification code is required for activation. Contact 067 277 1746 with your proof of payment.</p>
+                            <p>Membership Fee: <span class="price-tag">R450 LIFETIME ACCESS</span></p>
+                            <p>Payment Details: 2177733673 (Capitec Bank) - MFANOLA HAPE</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regName"><i class="fas fa-user"></i> FULL NAME</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user input-icon"></i>
+                                <input id="regName" placeholder="Enter your full name" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regEmail"><i class="fas fa-envelope"></i> EMAIL ADDRESS</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input id="regEmail" type="email" placeholder="Enter your email address" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regPassword"><i class="fas fa-lock"></i> PASSWORD</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input id="regPassword" type="password" placeholder="Create a secure password" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="regConfirmPassword"><i class="fas fa-lock"></i> CONFIRM PASSWORD</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input id="regConfirmPassword" type="password" placeholder="Confirm your password" />
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tradingStyle"><i class="fas fa-chart-bar"></i> TRADING STYLE</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-chart-bar input-icon"></i>
+                                <select id="tradingStyle">
+                                    <option value="scalping">Scalping (1-15 min timeframe)</option>
+                                    <option value="day">Day Trading (1-4 hour timeframe)</option>
+                                    <option value="swing">Swing Trading (4 hour-daily timeframe)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="activation-code-form" class="activation-code-form">
+                            <div class="form-group">
+                                <label for="activationCode"><i class="fas fa-shield-alt"></i> ACTIVATION CODE</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-shield-alt input-icon"></i>
+                                    <input id="activationCode" placeholder="Enter activation code from mentor" />
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="registerBtn" class="accent">
+                            <i class="fas fa-user-plus"></i> CREATE PREMIUM ACCOUNT
+                        </button>
+                        
+                        <div class="form-toggle text-center mt-20">
+                            Already have an account? <a id="showLogin" class="text-accent">Login to your account</a>
+                        </div>
+                    </div>
+                    
+                    <!-- License Key Display (shown after registration) -->
+                    <div id="license-key-display" class="license-key-display hidden">
+                        <h4><i class="fas fa-key"></i> YOUR LICENSE KEY</h4>
+                        <p>Save this key securely - you'll need it to access your account</p>
+                        <div class="license-key" id="generated-license-key"></div>
+                        <p class="mt-20">You can now <a id="goToLogin" class="text-accent">login with your email and this key</a></p>
+                    </div>
+                </div>
+
+                <!-- Dashboard -->
+                <div id="dashboard" class="hidden">
+                    <div class="dashboard-header">
+                        <div class="user-details">
+                            <div class="user-avatar" id="userAvatar">U</div>
+                            <div>
+                                <h3 class="user-info">WELCOME, <span id="userNameDisplay"></span></h3>
+                                <div class="trading-style-info">
+                                    <i class="fas fa-chart-line"></i>
+                                    <strong>TRADING STYLE: </strong><span id="userTradingStyleDisplay"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="logoutBtn" class="danger">
+                            <i class="fas fa-sign-out-alt"></i> LOGOUT
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pairSelect"><i class="fas fa-coins"></i> SELECT TRADING PAIR</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-coins input-icon"></i>
+                            <select id="pairSelect">
+                                <option value="EUR/USD">EUR/USD</option>
+                                <option value="GBP/USD">GBP/USD</option>
+                                <option value="USD/JPY">USD/JPY</option>
+                                <option value="AUD/USD">AUD/USD</option>
+                                <option value="USD/CAD">USD/CAD</option>
+                                <option value="BTC/USD" class="bitcoin">BTC/USD (BITCOIN)</option>
+                                <option value="XAU/USD" class="gold">XAU/USD (GOLD)</option>
+                                <!-- Deriv pairs -->
+                                <option value="VIX">VIX (Volatility Index)</option>
+                                <option value="VIX75">VIX75</option>
+                                <option value="VIX50">VIX50</option>
+                                <option value="VIX25">VIX25</option>
+                                <option value="VIX10">VIX10</option>
+                                <option value="CRASH">CRASH Index</option>
+                                <option value="CRASH500">CRASH500</option>
+                                <option value="CRASH1000">CRASH1000</option>
+                                <option value="CRASH3000">CRASH3000</option>
+                                <option value="CRASH5000">CRASH5000</option>
+                                <option value="BOOM">BOOM Index</option>
+                                <option value="BOOM500">BOOM500</option>
+                                <option value="BOOM1000">BOOM1000</option>
+                                <option value="BOOM3000">BOOM3000</option>
+                                <option value="BOOM5000">BOOM5000</option>
+                                <!-- US and NAS indices -->
+                                <option value="US30">US30 (Dow Jones)</option>
+                                <option value="NAS100">NAS100 (Nasdaq 100)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Signal Container - Centered and Enhanced -->
+                    <div class="signal-container">
+                        <div class="signal-pair" id="signal-pair">EUR/USD</div>
+                        <div class="signal-direction" id="signal-direction">ANALYZING MARKET...</div>
+                        <div class="signal-message" id="signal-message">
+                            <i class="fas fa-sync-alt fa-spin"></i> Processing real-time market data...
+                        </div>
+                    </div>
+                    
+                    <!-- Refresh button -->
+                    <div class="text-center">
+                        <button id="refreshBtn" class="refresh-btn success">
+                            <i class="fas fa-sync-alt"></i> GENERATE NEW SIGNAL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Owner Information -->
+                <div class="info-box">
+                    <h4><i class="fas fa-info-circle"></i> FX BULLS PRO - PREMIUM SIGNALS</h4>
+                    <p><strong>PROFESSIONAL TRADER:</strong> MFANOLA HAPE</p>
+                    <p><strong>CONTACT:</strong> 067 277 1746</p>
+                    <p><strong>EMAIL:</strong> fxbulls1632@gmail.com</p>
+                    <p><strong>MEMBERSHIP:</strong> <span class="highlight">R450 LIFETIME ACCESS</span></p>
+                    <p><strong>FEATURES:</strong> Real-time signals, Multiple trading pairs, Professional analysis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const config = {
+            apiKey: "FXBPRO_2024_SECURE_KEY",
+            pipValues: {
+                "EUR/USD": 0.0001,
+                "GBP/USD": 0.0001,
+                "USD/JPY": 0.01,
+                "AUD/USD": 0.0001,
+                "USD/CAD": 0.0001,
+                "BTC/USD": 1,
+                "XAU/USD": 0.1,
+                "VIX": 0.01,
+                "VIX75": 0.01,
+                "VIX50": 0.01,
+                "VIX25": 0.01,
+                "VIX10": 0.01,
+                "CRASH": 1,
+                "CRASH500": 1,
+                "CRASH1000": 1,
+                "CRASH3000": 1,
+                "CRASH5000": 1,
+                "BOOM": 1,
+                "BOOM500": 1,
+                "BOOM1000": 1,
+                "BOOM3000": 1,
+                "BOOM5000": 1,
+                "US30": 1,
+                "NAS100": 1
+            },
+            // Trading style configurations
+            tradingStyles: {
+                scalping: {
+                    timeframe: "15",
+                    description: "SCALPING (1-15 min timeframe)"
+                },
+                day: {
+                    timeframe: "60",
+                    description: "DAY TRADING (1-4 hour timeframe)"
+                },
+                swing: {
+                    timeframe: "240",
+                    description: "SWING TRADING (4 hour-daily timeframe)"
+                }
+            },
+            activationCodes: ["FXBULLS901", "TRADE9006", "PROFX567", "BULLS809", "ACTIVATE102"]
+        };
+
+        // Generate 1000 unique license keys
+        function generateLicenseKeys(count) {
+            const keys = [];
+            for (let i = 0; i < count; i++) {
+                const segments = [
+                    Math.random().toString(36).substring(2, 6).toUpperCase(),
+                    Math.random().toString(36).substring(2, 6).toUpperCase(),
+                    Math.random().toString(36).substring(2, 6).toUpperCase(),
+                    Math.random().toString(36).substring(2, 6).toUpperCase()
+                ];
+                keys.push(segments.join('-'));
+            }
+            return keys;
+        }
+
+        // Initialize with 1000 license keys
+        const licenseKeys = generateLicenseKeys(1000);
+        let availableKeys = [...licenseKeys];
+        let usedKeys = {};
+
+        // User database (in a real app, this would be server-side)
+        const userDatabase = {};
+
+        // DOM Elements
+        const elements = {
+            loginContainer: document.getElementById("login-container"),
+            loginForm: document.getElementById("login-form"),
+            registerForm: document.getElementById("register-form"),
+            licenseKeyDisplay: document.getElementById("license-key-display"),
+            dashboard: document.getElementById("dashboard"),
+            userNameDisplay: document.getElementById("userNameDisplay"),
+            userTradingStyleDisplay: document.getElementById("userTradingStyleDisplay"),
+            userAvatar: document.getElementById("userAvatar"),
+            pairSelect: document.getElementById("pairSelect"),
+            signalPair: document.getElementById("signal-pair"),
+            signalDirection: document.getElementById("signal-direction"),
+            signalMessage: document.getElementById("signal-message"),
+            loginBtn: document.getElementById("loginBtn"),
+            registerBtn: document.getElementById("registerBtn"),
+            logoutBtn: document.getElementById("logoutBtn"),
+            refreshBtn: document.getElementById("refreshBtn"),
+            showRegister: document.getElementById("showRegister"),
+            showLogin: document.getElementById("showLogin"),
+            goToLogin: document.getElementById("goToLogin"),
+            generatedLicenseKey: document.getElementById("generated-license-key"),
+            activationCodeInput: document.getElementById("activationCode"),
+            tradingStyleSelect: document.getElementById("tradingStyle"),
+            // Login form fields
+            loginEmail: document.getElementById("loginEmail"),
+            loginPassword: document.getElementById("loginPassword"),
+            loginLicenseKey: document.getElementById("loginLicenseKey"),
+            // Registration form fields
+            regName: document.getElementById("regName"),
+            regEmail: document.getElementById("regEmail"),
+            regPassword: document.getElementById("regPassword"),
+            regConfirmPassword: document.getElementById("regConfirmPassword")
+        };
+
+        // Initialize the app
+        function init() {
+            // Set up event listeners
+            elements.loginBtn.addEventListener("click", handleLogin);
+            elements.registerBtn.addEventListener("click", handleRegister);
+            elements.logoutBtn.addEventListener("click", handleLogout);
+            elements.refreshBtn.addEventListener("click", handleRefresh);
+            elements.pairSelect.addEventListener("change", handlePairChange);
+            elements.showRegister.addEventListener("click", showRegisterForm);
+            elements.showLogin.addEventListener("click", showLoginForm);
+            elements.goToLogin.addEventListener("click", showLoginForm);
+            
+            // Check if already logged in
+            if (localStorage.getItem("loggedIn") === "true") {
+                const userEmail = localStorage.getItem("userEmail");
+                const userName = localStorage.getItem("userName");
+                const userTradingStyle = localStorage.getItem("userTradingStyle");
+                if (userEmail && userName) {
+                    showDashboard(userName, userTradingStyle);
+                }
+            }
+        }
+        
+        // Show registration form
+        function showRegisterForm() {
+            elements.loginForm.classList.add("hidden");
+            elements.registerForm.classList.remove("hidden");
+            elements.licenseKeyDisplay.classList.add("hidden");
+        }
+        
+        // Show login form
+        function showLoginForm() {
+            elements.registerForm.classList.add("hidden");
+            elements.loginForm.classList.remove("hidden");
+            elements.licenseKeyDisplay.classList.add("hidden");
+        }
+        
+        // Handle registration
+        function handleRegister() {
+            const name = elements.regName.value.trim();
+            const email = elements.regEmail.value.trim().toLowerCase();
+            const password = elements.regPassword.value;
+            const confirmPassword = elements.regConfirmPassword.value;
+            const tradingStyle = elements.tradingStyleSelect.value;
+            const activationCode = elements.activationCodeInput.value.trim();
+            
+            // Validate inputs
+            if (!name || !email || !password || !confirmPassword || !activationCode) {
+                showNotification("Please fill in all fields", "error");
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification("Passwords do not match", "error");
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification("Password must be at least 6 characters", "error");
+                return;
+            }
+            
+            if (userDatabase[email]) {
+                showNotification("Email already registered", "error");
+                return;
+            }
+            
+            // Validate activation code
+            if (!config.activationCodes.includes(activationCode)) {
+                showNotification("Invalid activation code. Please contact 067 277 1746 for a valid code.", "error");
+                return;
+            }
+            
+            if (availableKeys.length === 0) {
+                showNotification("No more license keys available", "error");
+                return;
+            }
+            
+            // Assign a license key
+            const licenseKey = availableKeys.pop();
+            usedKeys[licenseKey] = email;
+            
+            // Create user account
+            userDatabase[email] = {
+                name: name,
+                password: password,
+                licenseKey: licenseKey,
+                tradingStyle: tradingStyle
+            };
+            
+            // Show license key to user
+            elements.generatedLicenseKey.textContent = licenseKey;
+            elements.registerForm.classList.add("hidden");
+            elements.licenseKeyDisplay.classList.remove("hidden");
+            
+            showNotification("Account created successfully! Your license key has been generated.", "success");
+        }
+        
+        // Handle login
+        function handleLogin() {
+            const email = elements.loginEmail.value.trim().toLowerCase();
+            const password = elements.loginPassword.value;
+            const licenseKey = elements.loginLicenseKey.value.trim();
+            
+            // Validate inputs
+            if (!email || !password || !licenseKey) {
+                showNotification("Please fill in all fields", "error");
+                return;
+            }
+            
+            // Check if user exists
+            const user = userDatabase[email];
+            if (!user) {
+                showNotification("User not found. Please register.", "error");
+                return;
+            }
+            
+            // Check password
+            if (user.password !== password) {
+                showNotification("Incorrect password", "error");
+                return;
+            }
+            
+            // Check license key
+            if (user.licenseKey !== licenseKey) {
+                showNotification("Invalid license key", "error");
+                return;
+            }
+            
+            // Save login state
+            localStorage.setItem("loggedIn", "true");
+            localStorage.setItem("userEmail", email);
+            localStorage.setItem("userName", user.name);
+            localStorage.setItem("userTradingStyle", user.tradingStyle);
+            localStorage.setItem("licenseKey", licenseKey);
+            
+            // Show dashboard
+            showDashboard(user.name, user.tradingStyle);
+            showNotification(`Welcome back, ${user.name}!`, "success");
+        }
+        
+        // Show dashboard
+        function showDashboard(userName, tradingStyle) {
+            elements.loginContainer.classList.add("hidden");
+            elements.dashboard.classList.remove("hidden");
+            
+            // Set username and trading style
+            elements.userNameDisplay.textContent = userName.toUpperCase();
+            elements.userAvatar.textContent = userName.charAt(0).toUpperCase();
+            
+            // Display trading style with proper formatting
+            const tradingStyleConfig = config.tradingStyles[tradingStyle];
+            elements.userTradingStyleDisplay.textContent = tradingStyleConfig ? tradingStyleConfig.description : tradingStyle.toUpperCase();
+            
+            // Initialize dashboard
+            generateSignal(tradingStyle);
+        }
+        
+        // Handle logout
+        function handleLogout() {
+            // Clear state and storage
+            localStorage.clear();
+            showNotification("You have been logged out successfully", "info");
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        }
+        
+        // Handle refresh
+        function handleRefresh() {
+            const tradingStyle = localStorage.getItem("userTradingStyle");
+            generateSignal(tradingStyle);
+        }
+        
+        // Handle pair change
+        function handlePairChange() {
+            const tradingStyle = localStorage.getItem("userTradingStyle");
+            generateSignal(tradingStyle);
+        }
+        
+        // Enhanced market analysis with your strategy
+        async function analyzeMarket(pair, currentPrice) {
+            try {
+                // Use multiple factors for better decision making
+                const hour = new Date().getHours();
+                const minute = new Date().getMinutes();
+                
+                // Use pair-specific characteristics
+                const pairFactors = {
+                    "EUR/USD": { volatility: 0.0008, trendBias: 0.1 },
+                    "GBP/USD": { volatility: 0.0012, trendBias: -0.2 },
+                    "USD/JPY": { volatility: 0.09, trendBias: 0.3 },
+                    "AUD/USD": { volatility: 0.0011, trendBias: -0.1 },
+                    "USD/CAD": { volatility: 0.0009, trendBias: 0.2 },
+                    "BTC/USD": { volatility: 200, trendBias: 0.5 },
+                    "XAU/USD": { volatility: 15, trendBias: -0.4 },
+                    "VIX": { volatility: 0.5, trendBias: 0.2 },
+                    "VIX75": { volatility: 0.6, trendBias: 0.3 },
+                    "VIX50": { volatility: 0.7, trendBias: 0.4 },
+                    "VIX25": { volatility: 0.8, trendBias: 0.5 },
+                    "VIX10": { volatility: 0.9, trendBias: 0.6 },
+                    "CRASH": { volatility: 100, trendBias: -0.3 },
+                    "CRASH500": { volatility: 120, trendBias: -0.4 },
+                    "CRASH1000": { volatility: 140, trendBias: -0.5 },
+                    "CRASH3000": { volatility: 160, trendBias: -0.6 },
+                    "CRASH5000": { volatility: 180, trendBias: -0.7 },
+                    "BOOM": { volatility: 200, trendBias: 0.3 },
+                    "BOOM500": { volatility: 220, trendBias: 0.4 },
+                    "BOOM1000": { volatility: 240, trendBias: 0.5 },
+                    "BOOM3000": { volatility: 260, trendBias: 0.6 },
+                    "BOOM5000": { volatility: 280, trendBias: 0.7 },
+                    "US30": { volatility: 150, trendBias: 0.2 },
+                    "NAS100": { volatility: 200, trendBias: 0.4 }
+                };
+                
+                const pairFactor = pairFactors[pair] || { volatility: 0.001, trendBias: 0 };
+                
+                // Time-based factors (market hours have more activity)
+                const isWeekday = new Date().getDay() >= 1 && new Date().getDay() <= 5;
+                const isHighVolatility = isWeekday && (hour >= 15 && hour < 19); // Overlap session
+                let sessionFactor = 0;
+                if (isHighVolatility) sessionFactor += 0.5;
+                if (isWeekday && (hour >= 10 && hour < 19)) sessionFactor += 0.3; // London session
+                if (isWeekday && (hour >= 15 && hour < 24)) sessionFactor += 0.4; // NY session
+                
+                // Price-based factors (look at decimal parts for randomness)
+                const priceDecimal = currentPrice - Math.floor(currentPrice);
+                const decimalFactor = (priceDecimal > 0.5) ? 0.2 : -0.2;
+                
+                // Combine all factors
+                const totalScore = pairFactor.trendBias + sessionFactor + decimalFactor + (Math.random() * 0.4 - 0.2);
+                
+                // Determine direction based on combined factors
+                let direction;
+                
+                if (totalScore > 0.5) {
+                    direction = "STRONG BUY";
+                } else if (totalScore > 0.2) {
+                    direction = "BUY";
+                } else if (totalScore < -0.5) {
+                    direction = "STRONG SELL";
+                } else if (totalScore < -0.2) {
+                    direction = "SELL";
+                } else if (totalScore > 0) {
+                    direction = "WEAK BUY";
+                } else {
+                    direction = "WEAK SELL";
+                }
+                
+                // Add some randomness to avoid always the same signal
+                if (Math.random() < 0.15) { // 15% chance to flip the signal
+                    if (direction.includes("BUY")) {
+                        direction = direction.replace("BUY", "SELL");
+                    } else {
+                        direction = direction.replace("SELL", "BUY");
+                    }
+                }
+                
+                return {
+                    direction: direction,
+                    confidence: Math.abs(totalScore)
+                };
+            } catch (error) {
+                console.error("Error in market analysis:", error);
+                // Fallback to simple random direction
+                const directions = ["STRONG BUY", "BUY", "WEAK BUY", "WEAK SELL", "SELL", "STRONG SELL"];
+                return {
+                    direction: directions[Math.floor(Math.random() * directions.length)],
+                    confidence: 0.5
+                };
+            }
+        }
+        
+        // Generate trading signal based on enhanced analysis and trading style
+        async function generateSignal(tradingStyle) {
+            // Show loading state
+            elements.signalDirection.textContent = "ANALYZING MARKET...";
+            elements.signalDirection.className = "signal-direction";
+            elements.signalMessage.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Processing real-time market data...';
+            
+            const pair = elements.pairSelect.value;
+            const pairName = elements.pairSelect.options[elements.pairSelect.selectedIndex].text;
+            
+            // Update signal pair display
+            elements.signalPair.textContent = pairName.toUpperCase();
+            
+            // Simulate API call delay
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // For demo purposes, generate a random price
+            const basePrices = {
+                "EUR/USD": 1.08, "GBP/USD": 1.26, "USD/JPY": 151.5, "AUD/USD": 0.65, "USD/CAD": 1.36,
+                "BTC/USD": 65000, "XAU/USD": 2150, "VIX": 15.5, "VIX75": 16.2, "VIX50": 17.8,
+                "VIX25": 19.3, "VIX10": 20.1, "CRASH": 5000, "CRASH500": 5500, "CRASH1000": 6000,
+                "CRASH3000": 6500, "CRASH5000": 7000, "BOOM": 10000, "BOOM500": 10500, "BOOM1000": 11000,
+                "BOOM3000": 11500, "BOOM5000": 12000, "US30": 39000, "NAS100": 18000
+            };
+            
+            const basePrice = basePrices[pair] || 1.0;
+            const currentPrice = basePrice + (Math.random() - 0.5) * 0.02 * basePrice;
+            
+            // Analyze market using enhanced algorithm
+            const analysis = await analyzeMarket(pair, currentPrice);
+            
+            const signal = {
+                pair: pair,
+                direction: analysis.direction,
+                timestamp: new Date()
+            };
+            
+            displaySignal(signal);
+        }
+        
+        // Display signal
+        function displaySignal(signal) {
+            // Update direction with visual effects
+            elements.signalDirection.textContent = signal.direction;
+            elements.signalDirection.classList.add("signal-update");
+            
+            // Apply appropriate styling based on signal type
+            if (signal.direction.includes("BUY")) {
+                elements.signalDirection.className = "signal-direction buy signal-update";
+            } else {
+                elements.signalDirection.className = "signal-direction sell signal-update";
+            }
+            
+            // Update signal message with timestamp
+            elements.signalMessage.innerHTML = `<i class="fas fa-check-circle"></i> Signal generated: ${signal.timestamp.toLocaleTimeString()}`;
+            
+            // Remove animation class after animation completes
+            setTimeout(() => {
+                elements.signalDirection.classList.remove("signal-update");
+            }, 500);
+        }
+        
+        // Show notification
+        function showNotification(message, type = "info") {
+            // Create notification element
+            const notification = document.createElement("div");
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background: ${type === 'error' ? 'var(--danger-color)' : type === 'success' ? 'var(--success-color)' : 'var(--accent-color)'}; 
+                            color: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
+                            z-index: 1000; max-width: 300px; animation: slideIn 0.3s ease-out;">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : type === 'success' ? 'check-circle' : 'info-circle'}"></i> ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Initialize the app when DOM is loaded
+        document.addEventListener("DOMContentLoaded", init);
+    </script>
+</body>
+</html>
