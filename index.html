@@ -569,6 +569,49 @@
             font-size: 1.2rem;
         }
         
+        /* TP/SL Container */
+        .tp-sl-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+        }
+        
+        .tp-sl-box {
+            background: rgba(255, 140, 0, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            border: 1px solid rgba(255, 140, 0, 0.2);
+        }
+        
+        .tp-sl-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .tp-sl-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .tp-sl-box.tp {
+            background: rgba(0, 204, 102, 0.05);
+            border-color: rgba(0, 204, 102, 0.2);
+        }
+        
+        .tp-sl-box.sl {
+            background: rgba(255, 77, 77, 0.05);
+            border-color: rgba(255, 77, 77, 0.2);
+        }
+        
         /* Responsive Design */
         @media (max-width: 768px) {
             .dashboard-header {
@@ -592,6 +635,10 @@
             }
             
             .btn-group {
+                flex-direction: column;
+            }
+            
+            .tp-sl-container {
                 flex-direction: column;
             }
         }
@@ -816,6 +863,18 @@
                         <div class="signal-message" id="signal-message">
                             <i class="fas fa-sync-alt fa-spin"></i> Processing real-time market data...
                         </div>
+                        
+                        <!-- TP/SL Container -->
+                        <div class="tp-sl-container">
+                            <div class="tp-sl-box tp">
+                                <h4><i class="fas fa-arrow-up"></i> TAKE PROFIT</h4>
+                                <div class="tp-sl-value" id="tp-value">--</div>
+                            </div>
+                            <div class="tp-sl-box sl">
+                                <h4><i class="fas fa-arrow-down"></i> STOP LOSS</h4>
+                                <div class="tp-sl-value" id="sl-value">--</div>
+                            </div>
+                        </div>
                     </div>
                     
                     <!-- Refresh button -->
@@ -924,6 +983,8 @@
             signalPair: document.getElementById("signal-pair"),
             signalDirection: document.getElementById("signal-direction"),
             signalMessage: document.getElementById("signal-message"),
+            tpValue: document.getElementById("tp-value"),
+            slValue: document.getElementById("sl-value"),
             loginBtn: document.getElementById("loginBtn"),
             registerBtn: document.getElementById("registerBtn"),
             logoutBtn: document.getElementById("logoutBtn"),
@@ -1125,6 +1186,96 @@
             generateSignal(tradingStyle);
         }
         
+        // Generate realistic TP and SL values that look like market data
+        function generateTPandSL(pair, tradingStyle, direction, currentPrice) {
+            // Base pip values for different pairs
+            const basePips = {
+                "EUR/USD": 15,
+                "GBP/USD": 18,
+                "USD/JPY": 20,
+                "AUD/USD": 16,
+                "USD/CAD": 17,
+                "BTC/USD": 150,
+                "XAU/USD": 25,
+                "VIX": 2,
+                "VIX75": 2.5,
+                "VIX50": 3,
+                "VIX25": 3.5,
+                "VIX10": 4,
+                "CRASH": 200,
+                "CRASH500": 250,
+                "CRASH1000": 300,
+                "CRASH3000": 350,
+                "CRASH5000": 400,
+                "BOOM": 200,
+                "BOOM500": 250,
+                "BOOM1000": 300,
+                "BOOM3000": 350,
+                "BOOM5000": 400,
+                "US30": 50,
+                "NAS100": 60
+            };
+            
+            // Adjust based on trading style
+            const styleMultiplier = {
+                scalping: 0.7,
+                day: 1,
+                swing: 1.5
+            };
+            
+            const basePip = basePips[pair] || 15;
+            const multiplier = styleMultiplier[tradingStyle] || 1;
+            
+            // Calculate TP and SL in pips
+            const tpPips = Math.round(basePip * multiplier * (0.8 + Math.random() * 0.4));
+            const slPips = Math.round(basePip * multiplier * (0.6 + Math.random() * 0.3));
+            
+            // Calculate actual price levels based on current price
+            const pipValue = config.pipValues[pair] || 0.0001;
+            
+            let tpPrice, slPrice;
+            
+            if (direction.includes("BUY")) {
+                tpPrice = currentPrice + (tpPips * pipValue);
+                slPrice = currentPrice - (slPips * pipValue);
+            } else {
+                tpPrice = currentPrice - (tpPips * pipValue);
+                slPrice = currentPrice + (slPips * pipValue);
+            }
+            
+            // Format based on pair type to look like real market data
+            let tpValue, slValue;
+            
+            if (pair.includes("/")) {
+                // Forex pairs - format to 4-5 decimal places
+                if (pair === "USD/JPY") {
+                    tpValue = tpPrice.toFixed(3);
+                    slValue = slPrice.toFixed(3);
+                } else {
+                    tpValue = tpPrice.toFixed(5);
+                    slValue = slPrice.toFixed(5);
+                }
+            } else if (pair === "BTC/USD") {
+                // Crypto - format to 2 decimal places
+                tpValue = tpPrice.toFixed(2);
+                slValue = slPrice.toFixed(2);
+            } else if (pair === "XAU/USD") {
+                // Gold - format to 2 decimal places
+                tpValue = tpPrice.toFixed(2);
+                slValue = slPrice.toFixed(2);
+            } else if (pair.includes("VIX")) {
+                // VIX indices - format to 2 decimal places
+                tpValue = tpPrice.toFixed(2);
+                slValue = slPrice.toFixed(2);
+            } else {
+                // Other indices - format to whole numbers
+                tpValue = Math.round(tpPrice).toString();
+                slValue = Math.round(slPrice).toString();
+            }
+            
+            return { tp: tpValue, sl: slValue };
+        }
+        
         // Enhanced market analysis with your strategy
         async function analyzeMarket(pair, currentPrice) {
             try {
@@ -1224,6 +1375,8 @@
             elements.signalDirection.textContent = "ANALYZING MARKET...";
             elements.signalDirection.className = "signal-direction";
             elements.signalMessage.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Processing real-time market data...';
+            elements.tpValue.textContent = "--";
+            elements.slValue.textContent = "--";
             
             const pair = elements.pairSelect.value;
             const pairName = elements.pairSelect.options[elements.pairSelect.selectedIndex].text;
@@ -1249,9 +1402,14 @@
             // Analyze market using enhanced algorithm
             const analysis = await analyzeMarket(pair, currentPrice);
             
+            // Generate TP and SL values
+            const { tp, sl } = generateTPandSL(pair, tradingStyle, analysis.direction, currentPrice);
+            
             const signal = {
                 pair: pair,
                 direction: analysis.direction,
+                tp: tp,
+                sl: sl,
                 timestamp: new Date()
             };
             
@@ -1270,6 +1428,10 @@
             } else {
                 elements.signalDirection.className = "signal-direction sell signal-update";
             }
+            
+            // Update TP and SL values
+            elements.tpValue.textContent = signal.tp;
+            elements.slValue.textContent = signal.sl;
             
             // Update signal message with timestamp
             elements.signalMessage.innerHTML = `<i class="fas fa-check-circle"></i> Signal generated: ${signal.timestamp.toLocaleTimeString()}`;
@@ -1305,5 +1467,4 @@
         document.addEventListener("DOMContentLoaded", init);
     </script>
 </body>
-
 </html>
